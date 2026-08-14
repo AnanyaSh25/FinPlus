@@ -1,0 +1,223 @@
+SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+=========================================================
+Project: FinPulse - Intelligent Personal Finance & Budget Tracker
+Version: 1.0
+
+=========================================================
+1. INTRODUCTION
+=========================================================
+
+1.1 Purpose
+This document specifies the software requirements for FinPulse, a
+privacy-first personal finance and budget tracking web application with
+integrated client-side machine learning. It is intended to guide the
+design, development, and testing of the system.
+
+1.2 Scope
+FinPulse allows users to record and manage financial transactions, view
+analytics on income and spending, set and track savings goals, simulate
+budget changes, and receive machine-learning-driven recommendations for
+improving their financial decisions. All core ML inference runs
+client-side to preserve user data privacy.
+
+1.3 Definitions, Acronyms, and Abbreviations
+- SRS: Software Requirements Specification
+- ML: Machine Learning
+- A11Y: Accessibility
+- UI: User Interface
+- WCAG: Web Content Accessibility Guidelines
+- TF.js: TensorFlow.js
+
+1.4 References
+- WCAG 2.1 Accessibility Guidelines
+- TensorFlow.js Documentation
+- React / Vite Documentation
+
+1.5 Overview
+Section 2 describes the overall product and its context. Section 3
+details specific functional and non-functional requirements. Section 4
+covers external interface requirements. Section 5 lists system
+constraints and assumptions.
+
+=========================================================
+2. OVERALL DESCRIPTION
+=========================================================
+
+2.1 Product Perspective
+FinPulse is a standalone, client-side-first single-page web application.
+It is not dependent on a backend server for its core functionality;
+an optional backend may be added for advanced ML training and heavier
+computation.
+
+2.2 Product Functions (Summary)
+- Transaction management (create, read, update, delete, search, filter)
+- Financial analytics dashboard (charts and summaries)
+- Savings goal creation and progress tracking
+- Interactive "What-If" budget simulation
+- ML-based auto-categorization of transactions
+- ML-based spending pattern clustering and insight generation
+- ML-based budget reallocation recommendations
+- Real-time anomaly detection and nudges
+- Data export (CSV/PDF)
+- Accessibility support (screen reader, keyboard navigation, contrast)
+
+2.3 User Characteristics
+Primary users are individuals seeking to track personal finances and
+improve budgeting decisions, ranging from casual users with no financial
+background to more detail-oriented users who want deeper analytics.
+
+2.4 Constraints
+- All financial data is stored locally (browser localStorage) by default;
+  no mandatory external data transmission.
+- ML models must be lightweight enough to run performantly client-side.
+- Application must comply with WCAG 2.1 AA accessibility standards.
+
+2.5 Assumptions and Dependencies
+- Users access the application via a modern browser supporting
+  localStorage and WebAssembly (for TensorFlow.js).
+- Initial ML models are pre-trained/bundled; on-device fine-tuning is a
+  future enhancement, not a baseline requirement.
+
+=========================================================
+3. SPECIFIC REQUIREMENTS
+=========================================================
+
+3.1 Functional Requirements
+
+FR-1 Transaction Management
+  FR-1.1 The system shall allow users to add a transaction with amount,
+         date, description, and category.
+  FR-1.2 The system shall allow users to edit or delete an existing
+         transaction.
+  FR-1.3 The system shall allow users to search transactions by
+         keyword.
+  FR-1.4 The system shall allow users to filter transactions by date
+         range, category, and amount range.
+  FR-1.5 The system shall allow users to sort transactions by date,
+         amount, or category.
+
+FR-2 Analytics Dashboard
+  FR-2.1 The system shall display total income, total expenses, and net
+         cash flow for a selected period.
+  FR-2.2 The system shall display a category-wise breakdown of expenses
+         as a chart.
+  FR-2.3 The system shall display cash flow trends over time as a chart.
+  FR-2.4 Charts shall update in real time as transactions are added,
+         edited, or deleted.
+
+FR-3 Goal & Savings Tracker
+  FR-3.1 The system shall allow users to create a savings goal with a
+         target amount, target date, and optional category tag.
+  FR-3.2 The system shall display progress toward each goal as a visual
+         progress bar with milestone indicators.
+  FR-3.3 The system shall allow users to edit or delete a goal.
+
+FR-4 What-If Financial Modeler
+  FR-4.1 The system shall provide adjustable sliders per spending
+         category to simulate spending changes.
+  FR-4.2 The system shall recalculate and display a projected savings
+         timeline in real time as sliders are adjusted.
+  FR-4.3 The system shall allow users to apply an ML-recommended
+         allocation to the sliders with a single action.
+
+FR-5 Machine Learning - Auto-Categorization
+  FR-5.1 The system shall automatically suggest a category for a new
+         transaction based on its description.
+  FR-5.2 The system shall allow the user to accept or override the
+         suggested category.
+
+FR-6 Machine Learning - Spending Pattern Insights
+  FR-6.1 The system shall analyze the user's spending data to generate
+         at least one actionable insight message on the dashboard.
+  FR-6.2 Insights shall be regenerated when sufficient new transaction
+         data is available.
+
+FR-7 Machine Learning - Budget Reallocation
+  FR-7.1 The system shall analyze historical spend and an active goal to
+         recommend a category-wise budget reallocation.
+  FR-7.2 The recommendation shall be presented within the What-If
+         Modeler for user review before being applied.
+
+FR-8 Machine Learning - Anomaly Detection
+  FR-8.1 The system shall flag transactions that deviate significantly
+         from the user's historical spending pattern in a given
+         category.
+  FR-8.2 The system shall allow the user to review or dismiss a flagged
+         anomaly.
+
+FR-9 Data Export
+  FR-9.1 The system shall allow users to export transaction data as CSV.
+  FR-9.2 The system shall allow users to export a summary report as PDF.
+
+FR-10 Settings
+  FR-10.1 The system shall allow users to manage custom categories.
+  FR-10.2 The system shall allow users to reset or clear all stored
+          data.
+  FR-10.3 The system shall allow users to toggle accessibility display
+          options (high contrast, pattern-filled charts).
+
+3.2 Non-Functional Requirements
+
+NFR-1 Performance
+  The dashboard and charts shall update within 500ms of a data change
+  under typical usage (up to a few thousand transactions).
+
+NFR-2 Privacy & Security
+  All ML inference shall run client-side by default; no financial data
+  shall be transmitted externally unless the user explicitly enables an
+  optional backend feature.
+
+NFR-3 Accessibility
+  The application shall conform to WCAG 2.1 AA, including sufficient
+  color contrast, full keyboard navigability, semantic markup for screen
+  readers, and non-color-dependent (pattern-filled) chart encodings.
+
+NFR-4 Usability
+  Core workflows (adding a transaction, creating a goal, running a
+  what-if simulation) shall be completable within 3 user actions from the
+  dashboard.
+
+NFR-5 Reliability
+  Locally stored data shall persist across browser sessions without
+  loss, and the application shall handle malformed CSV imports without
+  crashing.
+
+NFR-6 Maintainability
+  The codebase shall follow a modular component structure to allow
+  independent updates to the analytics, ledger, goals, and ML modules.
+
+NFR-7 Portability
+  The application shall run on current versions of major browsers
+  (Chrome, Firefox, Edge, Safari) without requiring installation.
+
+=========================================================
+4. EXTERNAL INTERFACE REQUIREMENTS
+=========================================================
+
+4.1 User Interfaces
+  - Dashboard, Transaction Ledger, Goals, What-If Modeler, and Settings
+    views, navigable via a persistent navigation bar.
+  - Responsive layout supporting desktop and mobile viewports.
+
+4.2 Hardware Interfaces
+  - None required beyond a standard device capable of running a modern
+    web browser.
+
+4.3 Software Interfaces
+  - Browser localStorage API for data persistence.
+  - TensorFlow.js runtime for client-side ML inference.
+  - Optional: REST API interface to a FastAPI backend for server-side ML
+    processing.
+
+4.4 Communication Interfaces
+  - HTTPS for any optional communication with a backend service.
+
+=========================================================
+5. SYSTEM CONSTRAINTS AND ASSUMPTIONS SUMMARY
+=========================================================
+- No mandatory external server dependency for core functionality.
+- Application data is scoped to a single browser/device unless the user
+  manually exports/imports data.
+- ML model accuracy is bounded by the size and quality of the user's own
+  transaction history, particularly for personalized clustering and
+  reallocation recommendations.

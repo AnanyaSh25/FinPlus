@@ -1,0 +1,89 @@
+PROJECT SYNOPSIS
+=========================================================
+
+Project Title: FinPulse - Intelligent Personal Finance & Budget Tracker
+
+---------------------------------------------------------
+1. INTRODUCTION
+---------------------------------------------------------
+Personal financial mismanagement is a widespread problem, largely because
+most budgeting tools only report what a user has already spent instead of
+helping them decide what to do next. FinPulse is a privacy-first personal
+finance and budget management platform that combines interactive
+analytics with lightweight, client-side machine learning to move users
+from passive tracking to active financial decision-making.
+
+---------------------------------------------------------
+2. OBJECTIVE
+---------------------------------------------------------
+To design and develop a web-based personal finance tracker that:
+- Visualizes income, expenses, and cash flow in real time.
+- Automates transaction categorization using a text classification model.
+- Identifies spending patterns and generates personalized, data-driven
+  recommendations.
+- Allows users to simulate financial decisions ("what-if" scenarios) and
+  receive ML-suggested budget reallocations to reach savings goals faster.
+- Preserves user privacy by running core ML inference entirely
+  client-side, with no financial data leaving the browser by default.
+
+---------------------------------------------------------
+3. SCOPE
+---------------------------------------------------------
+The system covers:
+- Transaction entry, categorization, search, filtering, and management.
+- Visual analytics dashboards for spending and cash flow trends.
+- Goal creation and savings progress tracking.
+- An interactive financial modeler for simulating budget changes.
+- Machine learning features: auto-categorization, spending-pattern
+  clustering, budget reallocation optimization, and anomaly detection.
+- Accessibility (WCAG-compliant) design throughout the application.
+
+Out of scope (for the initial version): bank account integration/live
+syncing, multi-user collaborative budgets, and tax filing features.
+
+---------------------------------------------------------
+4. PROBLEM STATEMENT
+---------------------------------------------------------
+Existing budget tracking tools are largely descriptive - they show past
+spending but rarely translate that data into concrete next steps. Users
+are left to manually interpret charts and decide, on their own, how to
+adjust their spending to meet financial goals. There is a need for a tool
+that not only tracks finances but actively assists users in making better
+financial decisions, without compromising the privacy of sensitive
+financial data.
+
+---------------------------------------------------------
+5. PROPOSED SOLUTION
+---------------------------------------------------------
+FinPulse addresses this gap through four integrated machine learning
+capabilities layered directly into the user's workflow:
+
+1. Auto-Categorization - a lightweight text classifier automatically tags
+   transactions by category based on their description.
+2. Spending Pattern Clustering - groups user spending behavior to surface
+   peer-benchmarked, actionable insights.
+3. Automated Budget Reallocation - an optimization model recommends how
+   to redistribute a budget across categories to hit savings goals
+   faster, feeding directly into the What-If Modeler.
+4. Anomaly Nudges - flags unusual transactions in real time with
+   contextual, actionable alerts.
+
+All ML inference runs client-side using TensorFlow.js, keeping user data
+on-device by default.
+
+---------------------------------------------------------
+6. TECHNOLOGY STACK
+---------------------------------------------------------
+- Frontend: React (Vite), Tailwind CSS, Recharts, Zustand, Lucide React
+- Persistence: Browser localStorage
+- Machine Learning: TensorFlow.js (client-side), with an optional Python
+  (FastAPI, Scikit-learn, Pandas) backend for heavier model training
+
+---------------------------------------------------------
+7. EXPECTED OUTCOME
+---------------------------------------------------------
+A fully functional, accessible, privacy-conscious personal finance web
+application that demonstrates practical, user-facing machine learning -
+distinguishing it from conventional static budget trackers - and serves
+as a portfolio-grade project showcasing full-stack development and
+applied ML integration.
