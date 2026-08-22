@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <h1>Ananya Sharma</h1>
+      <p>B.Tech Student | Software Development Intern Candidate</p>
+    </div>
+    <nav>
+      <a class="active">Home</a>
+      <a>About</a>
+      <a>Skills</a>
+      <a>Education</a>
+      <a>Projects</a>
+      <a>Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h2>Hi, I'm Ananya Sharma</h2>
+      <h3>B.Tech Student & Aspiring Software Developer</h3>
+      <p>
+        Second-year B.Tech student (CGPA 8.44) with hands-on experience building and
+        shipping software across machine learning, mobile, and embedded systems projects.
+        Comfortable with C/C++ and Python, and eager to learn new technologies on a real
+        engineering team.
+      </p>
+      <button class="btn">Download CV</button>
+    </div>
+    <div class="hero-img">
+      <img src="your-photo.jpg" alt="Your Photo">
+    </div>
+  </section>
+
+  <!-- About / Skills / Education -->
+  <section class="grid3" id="about">
+    <div>
+      <div class="section-title">👤 About Me</div>
+      <p>I enjoy applying core data structures and problem-solving skills to real projects, and collaborating through Git in team settings. I've presented technical work to both technical and non-technical audiences across six hackathons and competitions.</p>
+    </div>
+
+    <div id="skills">
+      <div class="section-title">💻 Skills</div>
+      <ul>
+        <li>C / C++</li>
+        <li>Python</li>
+        <li>Data Structures & Problem Solving</li>
+        <li>Machine Learning Basics</li>
+        <li>Git & Version Control</li>
+        <li>Arduino / Sensor Integration</li>
+        <li>UI/UX (Figma)</li>
+      </ul>
+    </div>
+
+    <div id="education">
+      <div class="section-title">🎓 Education</div>
+      <table>
+        <tr><th>Qualification</th><th>Institute</th><th>Year</th><th>Score</th></tr>
+        <tr><td>B.Tech (Engineering)</td><td>G.L.A University</td><td>2nd Yr</td><td>8.44 CGPA</td></tr>
+        <tr><td>12th (PCM + CS)</td><td>Banasthali Vidyapith</td><td>2025</td><td>73.78%</td></tr>
+        <tr><td>10th (Science)</td><td>CBSE</td><td>2023</td><td>90.20%</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Projects + Socials / Contact -->
+  <section class="grid3" id="projects">
+    <div style="grid-column: span 2;">
+      <div class="section-title">💼 Projects</div>
+      <div class="projects-row">
+        <div class="project-card">
+          <h4>1. CropPlus</h4>
+          <p>Smart plant health monitoring & disease prediction system — Arduino, C/C++, ML. Real-time sensor data feeds a trained ML model to predict plant diseases.</p>
+          <a href="#">View Project</a>
+        </div>
+        <div class="project-card">
+          <h4>2. Asha Workers Companion App</h4>
+          <p>Full-stack mobile app — C/C++, Figma. Helps ASHA health workers manage rural patient data and immunization schedules.</p>
+          <a href="#">View Project</a>
+        </div>
+        <div class="project-card">
+          <h4>3. AuraSentinel</h4>
+          <p>ML-based sentinel model — Python. Team project contributing to the model-building component.</p>
+          <a href="#">View Project</a>
+        </div>
+        <div class="project-card">
+          <h4>4. Let Plants Express</h4>
+          <p>Plant emotion indicator — Arduino, EMG Sensor, C/C++. Combines EMG and moisture sensors, demoed at an inter-school science exhibition.</p>
+          <a href="#">View Project</a>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:30px;">🔗 Connect with me</div>
+      <div class="socials">
+        <a href="https://linkedin.com/in/ananya-sharma-21a837375" target="_blank">in</a>
+        <a href="https://github.com/AnanyaSh25" target="_blank">gh</a>
+        <a href="mailto:ananyasharma.seven@gmail.com">@</a>
+      </div>
+    </div>
+
+    <div id="contact">
+      <div class="section-title">📧 Contact Me</div>
+      <p style="font-size:14px; margin-bottom:10px; color:#444;">
+        ananyasharma.seven@gmail.com<br>
+        +91-9910445662
+      </p>
+      <form>
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Type your message..."></textarea>
+        <div class="form-buttons">
+          <button type="submit" class="btn">Send Message</button>
+          <button type="reset" class="btn-reset">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Ananya Sharma. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
