@@ -1,0 +1,407 @@
+/* ===== FinPulse Design System ===== */
+:root {
+  --ink: #16241d;
+  --pine: #1f6b45;
+  --pine-dark: #15502f;
+  --sea: #2e8b57;
+  --mint: #eaf6ef;
+  --sand: #fbfcfa;
+  --line: #d8e6dd;
+  --gold: #b8902f;
+  --gold-bg: #faf3e2;
+  --rust: #b5502f;
+  --rust-bg: #f8e9e3;
+  --muted: #5c6b62;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, .display {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 600;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===== App shell ===== */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--pine-dark);
+  color: var(--mint);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+.brand-name {
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a {
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: rgba(234, 246, 239, 0.75);
+  border-left: 2px solid transparent;
+}
+.nav a:hover { color: #fff; }
+.nav a.active {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  font-size: 12px;
+  color: rgba(234, 246, 239, 0.45);
+  line-height: 1.6;
+}
+
+.main {
+  flex: 1;
+  padding: 40px 56px;
+  max-width: 980px;
+}
+
+.page-head {
+  margin-bottom: 32px;
+}
+.page-head .eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.page-head h1 { font-size: 30px; }
+
+/* ===== Ledger-style rules (used instead of repeated cards) ===== */
+.ledger {
+  border-top: 1px solid var(--line);
+}
+.ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.ledger-row .desc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ledger-row .desc .title { font-size: 14.5px; font-weight: 500; }
+.ledger-row .desc .meta { font-size: 12.5px; color: var(--muted); }
+.amount { font-size: 15px; white-space: nowrap; }
+.amount.neg { color: var(--rust); }
+.amount.pos { color: var(--pine); }
+
+.tag {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--pine-dark);
+  white-space: nowrap;
+}
+.tag.rust { background: var(--rust-bg); color: var(--rust); }
+.tag.gold { background: var(--gold-bg); color: var(--gold); }
+
+/* ===== Hero stat (one per page, not repeated) ===== */
+.hero-stat {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.hero-stat .figure {
+  font-family: "Fraunces", serif;
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.hero-stat .label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hero-stat .side-figures {
+  display: flex;
+  gap: 32px;
+}
+.side-figure { text-align: right; }
+.side-figure .n { font-size: 20px; }
+.side-figure .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ===== Section headings ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 36px 0 12px;
+}
+.section-head h2 { font-size: 18px; }
+.section-head .link { font-size: 13px; color: var(--pine); }
+
+/* ===== Chart placeholders (static SVG, not live) ===== */
+.chart-frame {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px 22px;
+  background: #fff;
+}
+.chart-frame .chart-title { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+/* ===== Buttons & inputs ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--pine-dark); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.field label { font-size: 12.5px; color: var(--muted); }
+.field input, .field select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.toolbar input, .toolbar select {
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+}
+
+/* ===== Progress / goal bars ===== */
+.goal {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.goal-top .name { font-size: 15.5px; font-weight: 500; }
+.goal-top .target { font-size: 13px; color: var(--muted); }
+.goal-track {
+  position: relative;
+  height: 8px;
+  background: var(--mint);
+  border-radius: 999px;
+  overflow: visible;
+}
+.goal-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: var(--sea);
+  border-radius: 999px;
+}
+.milestone {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--line);
+}
+.milestone.hit { background: var(--gold); }
+.goal-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== Slider (What-If modeler) ===== */
+.slider-row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.slider-top .cat { font-weight: 500; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--sea);
+}
+
+.callout {
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-top: 24px;
+}
+.callout .k { font-size: 12.5px; color: var(--pine-dark); margin-bottom: 6px; }
+.callout .v { font-family: "Fraunces", serif; font-size: 22px; }
+
+/* ===== Settings list ===== */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.setting-row .t { font-size: 14.5px; font-weight: 500; }
+.setting-row .d { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+.toggle {
+  width: 38px; height: 22px;
+  background: var(--line);
+  border-radius: 999px;
+  position: relative;
+  flex-shrink: 0;
+}
+.toggle.on { background: var(--sea); }
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+}
+.toggle.on::after { left: 18px; }
+
+::selection { background: var(--gold-bg); }
+
+html.high-contrast {
+  --sand: #ffffff;
+  --ink: #08110c;
+  --muted: #2d3b33;
+  --line: #8fa698;
+}
+html.reduce-motion * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ===== Dark Theme & Accessibility ===== */
+/* Replace html.dark-theme in style.css */
+html.dark-theme {
+  --sand: #16221c;       /* Main canvas: rich forest slate, not pitch black */
+  --ink: #eef6f1;        /* Crisp warm off-white text */
+  --pine: #57c488;       /* Brighter sage-emerald accent */
+  --pine-dark: #1d3227;  /* Distinct elevated forest sidebar */
+  --sea: #3ea86d;
+  --mint: #203128;       /* Subtle elevated surface for callouts & tracks */
+  --line: #2e4438;       /* Clear hairline borders */
+  --gold: #dfb852;
+  --gold-bg: #322b19;
+  --rust: #e58364;
+  --rust-bg: #36211a;
+  --muted: #9eb3a7;
+}
+
+html.dark-theme .sidebar {
+  border-right: 1px solid var(--line);
+}
+
+html.dark-theme .chart-frame,
+html.dark-theme .field input,
+html.dark-theme .field select,
+html.dark-theme .toolbar input,
+html.dark-theme .toolbar select {
+  background: #1b2922;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+
+html.high-contrast {
+  --sand: #ffffff;
+  --ink: #08110c;
+  --muted: #2d3b33;
+  --line: #7a9485;
+}
+
+html.dark-theme.high-contrast {
+  --sand: #070c09;
+  --ink: #ffffff;
+  --muted: #c2d4ca;
+  --line: #5b7868;
+}
+
+html.reduce-motion * {
+  transition: none !important;
+  animation: none !important;
+}

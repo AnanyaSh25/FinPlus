@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinPulse — Goals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span><span class="brand-name">FinPulse</span></div>
+    <nav class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html" class="active">Goals</a>
+      <a href="modeler.html">What-If Modeler</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="sidebar-foot">Design preview<br>Static build · v0.1</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="eyebrow">3 active goals</div>
+      <h1>Goals &amp; Savings</h1>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+      <button class="btn btn-primary">+ New goal</button>
+    </div>
+
+    <div class="ledger">
+      <div class="goal">
+        <div class="goal-top"><span class="name">Emergency fund</span><span class="target mono">₹32,000 / ₹50,000</span></div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:64%"></div>
+          <div class="milestone hit" style="left:25%"></div>
+          <div class="milestone hit" style="left:50%"></div>
+          <div class="milestone" style="left:75%"></div>
+        </div>
+        <div class="goal-foot">
+          <span>64% complete · on track</span>
+          <span>Target: Mar 2027</span>
+        </div>
+      </div>
+
+      <div class="goal">
+        <div class="goal-top"><span class="name">New laptop</span><span class="target mono">₹28,500 / ₹65,000</span></div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:44%; background:var(--gold)"></div>
+          <div class="milestone hit" style="left:33%"></div>
+          <div class="milestone" style="left:66%"></div>
+        </div>
+        <div class="goal-foot">
+          <span>44% complete · slightly behind</span>
+          <span>Target: Dec 2026</span>
+        </div>
+      </div>
+
+      <div class="goal">
+        <div class="goal-top"><span class="name">Goa trip</span><span class="target mono">₹9,000 / ₹15,000</span></div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:60%"></div>
+          <div class="milestone hit" style="left:50%"></div>
+        </div>
+        <div class="goal-foot">
+          <span>60% complete · on track</span>
+          <span>Target: Nov 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="k">SUGGESTED FROM YOUR MODELER</div>
+      <div class="v mono">Trim dining out by ₹1,200/mo → hit "New laptop" 6 weeks sooner</div>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/goals.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinPulse — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span><span class="brand-name">FinPulse</span></div>
+    <nav class="nav">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Goals</a>
+      <a href="modeler.html">What-If Modeler</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="sidebar-foot">Design preview<br>Static build · v0.1</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="eyebrow">Overview · September 2026</div>
+      <h1>Dashboard</h1>
+    </div>
+
+    <div class="hero-stat">
+      <div>
+        <div class="label">Net cash flow this month</div>
+        <div class="figure mono">+₹18,240</div>
+      </div>
+      <div class="side-figures">
+        <div class="side-figure">
+          <div class="n mono" style="color:var(--pine)">₹64,000</div>
+          <div class="l">Income</div>
+        </div>
+        <div class="side-figure">
+          <div class="n mono" style="color:var(--rust)">₹45,760</div>
+          <div class="l">Expenses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Cash flow, last 6 months</h2></div>
+    <div class="chart-frame">
+      <div class="chart-title">Income vs. expenses (₹ thousands)</div>
+      <svg viewBox="0 0 560 160" width="100%" height="160">
+        <polyline points="0,60 90,50 180,66 270,40 360,48 450,20 540,26" fill="none" stroke="#1f6b45" stroke-width="2.5"/>
+        <polyline points="0,110 90,120 180,100 270,112 360,96 450,108 540,90" fill="none" stroke="#b5502f" stroke-width="2.5"/>
+        <g font-family="IBM Plex Mono" font-size="10" fill="#5c6b62">
+          <text x="0" y="150">Apr</text><text x="88" y="150">May</text><text x="176" y="150">Jun</text>
+          <text x="264" y="150">Jul</text><text x="352" y="150">Aug</text><text x="470" y="150">Sep</text>
+        </g>
+      </svg>
+      <div style="display:flex; gap:20px; margin-top:6px; font-size:12px; color:var(--muted)">
+        <span><span style="color:#1f6b45">●</span> Income</span>
+        <span><span style="color:#b5502f">●</span> Expenses</span>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Spend by category</h2></div>
+    <div class="chart-frame">
+      <svg viewBox="0 0 200 200" width="140" height="140" style="float:left; margin-right:28px">
+        <circle r="80" cx="100" cy="100" fill="transparent" stroke="#2e8b57" stroke-width="34" stroke-dasharray="150 351" transform="rotate(-90 100 100)"/>
+        <circle r="80" cx="100" cy="100" fill="transparent" stroke="#b8902f" stroke-width="34" stroke-dasharray="90 351" stroke-dashoffset="-150" transform="rotate(-90 100 100)"/>
+        <circle r="80" cx="100" cy="100" fill="transparent" stroke="#b5502f" stroke-width="34" stroke-dasharray="60 351" stroke-dashoffset="-240" transform="rotate(-90 100 100)"/>
+        <circle r="80" cx="100" cy="100" fill="transparent" stroke="#d8e6dd" stroke-width="34" stroke-dasharray="51 351" stroke-dashoffset="-300" transform="rotate(-90 100 100)"/>
+      </svg>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-top:6px; font-size:13.5px">
+        <div><span style="color:#2e8b57">●</span> Housing &amp; Rent — <span class="mono">43%</span></div>
+        <div><span style="color:#b8902f">●</span> Food &amp; Dining — <span class="mono">26%</span></div>
+        <div><span style="color:#b5502f">●</span> Transport — <span class="mono">17%</span></div>
+        <div><span style="color:#d8e6dd">●</span> Other — <span class="mono">14%</span></div>
+      </div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Recent transactions</h2>
+      <a href="transactions.html" class="link">View all →</a>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Swiggy — Bangalore</span><span class="meta">Sep 24 · Auto-tagged</span></div>
+        <span class="tag">Food &amp; Dining</span>
+        <span class="amount mono neg">−₹420</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Monthly stipend</span><span class="meta">Sep 22</span></div>
+        <span class="tag gold">Income</span>
+        <span class="amount mono pos">+₹15,000</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Uber — Airport drop</span><span class="meta">Sep 21</span></div>
+        <span class="tag">Transport</span>
+        <span class="amount mono neg">−₹780</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Amazon — Textbooks</span><span class="meta">Sep 19</span></div>
+        <span class="tag rust">Above usual</span>
+        <span class="amount mono neg">−₹2,150</span>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Goals snapshot</h2></div>
+    <div class="goal" style="border-top:1px solid var(--line)">
+      <div class="goal-top"><span class="name">Emergency fund</span><span class="target mono">₹32,000 / ₹50,000</span></div>
+      <div class="goal-track"><div class="goal-fill" style="width:64%"></div><div class="milestone hit" style="left:25%"></div><div class="milestone hit" style="left:50%"></div><div class="milestone" style="left:75%"></div></div>
+    </div>
+
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

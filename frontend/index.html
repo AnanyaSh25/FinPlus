@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinPulse — Personal Cash Flow &amp; Modeler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .starter-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 56px 64px;
+    max-width: 780px;
+  }
+  .starter-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .starter-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(34px, 5vw, 50px);
+    line-height: 1.14;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .starter-sub {
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+  .setup-card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px 24px;
+    background: var(--mint);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .starter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 36px;
+  }
+  .starter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 6px;
+  }
+  .status-dot.ok { background: var(--sea); }
+  .status-dot.err { background: var(--rust); }
+</style>
+</head>
+<body>
+  <div class="starter-wrap">
+    <div class="starter-brand">
+      <span class="brand-mark" style="background:var(--pine)"></span>
+      <span class="brand-name" style="color:var(--ink); font-size:22px;">FinPulse</span>
+    </div>
+
+    <div class="eyebrow" style="color:var(--muted); font-size:13px; margin-bottom:8px;">
+      Personal Ledger · Savings Goals · Ridge What-If Modeler
+    </div>
+    <h1 id="starter-heading" class="starter-title">Your money space, shaped around real numbers.</h1>
+    <p id="starter-sub" class="starter-sub">
+      Enter your name once so your dashboard feels personal—no login, no cloud account wall.
+    </p>
+
+    <!-- First-time name setup -->
+    <form id="name-setup-form" class="setup-card">
+      <div class="field" style="margin-bottom:14px;">
+        <label for="user-name-input">What should we call you?</label>
+        <input id="user-name-input" type="text" required placeholder="e.g. Ananya">
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button type="submit" class="btn btn-primary">Save &amp; Enter Dashboard →</button>
+      </div>
+    </form>
+
+    <!-- Returning visitor bar -->
+    <div id="returning-bar" style="display:none; margin-bottom:28px; align-items:center; gap:12px; flex-wrap:wrap;">
+      <a href="dashboard.html" class="btn btn-primary" style="padding:12px 22px; font-size:14.5px;">
+        Continue to Dashboard →
+      </a>
+      <button id="edit-name-btn" type="button" class="btn btn-ghost">Change name</button>
+      <a href="transactions.html" class="btn btn-ghost">Transactions</a>
+      <a href="modeler.html" class="btn btn-ghost">What-If Modeler</a>
+    </div>
+
+    <div class="starter-meta mono">
+      <div><span id="api-dot" class="status-dot"></span><span id="api-status">API (:5000): checking…</span></div>
+      <div><span id="ml-dot" class="status-dot"></span><span id="ml-status">ML (:8000): checking…</span></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const form = document.getElementById('name-setup-form');
+      const input = document.getElementById('user-name-input');
+      const heading = document.getElementById('starter-heading');
+      const sub = document.getElementById('starter-sub');
+      const returningBar = document.getElementById('returning-bar');
+      const editBtn = document.getElementById('edit-name-btn');
+
+      function syncProfileUI() {
+        const profile = getUserProfile();
+        if (profile.name) {
+          heading.textContent = `Welcome back, ${profile.name}.`;
+          sub.textContent = 'Jump straight into your live cash flow, savings goals, or 6-month What-If simulator.';
+          form.style.display = 'none';
+          returningBar.style.display = 'flex';
+        } else {
+          heading.textContent = 'Your money space, shaped around real numbers.';
+          sub.textContent = 'Enter your name once so your dashboard feels personal—no login required.';
+          form.style.display = 'block';
+          returningBar.style.display = 'none';
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!input.value.trim()) return;
+        saveUserProfile({ name: input.value.trim() });
+        window.location.href = 'dashboard.html';
+      });
+
+      editBtn.addEventListener('click', () => {
+        input.value = getUserProfile().name || '';
+        form.style.display = 'block';
+        returningBar.style.display = 'none';
+        input.focus();
+      });
+
+      syncProfileUI();
+
+      // Check backend & ML health
+      const apiDot = document.getElementById('api-dot');
+      const apiStatus = document.getElementById('api-status');
+      const mlDot = document.getElementById('ml-dot');
+      const mlStatus = document.getElementById('ml-status');
+
+      try {
+        const res = await fetch('http://localhost:5000/api/health');
+        if (!res.ok) throw new Error();
+        apiDot.className = 'status-dot ok';
+        apiStatus.textContent = 'API (:5000): online';
+      } catch (_) {
+        apiDot.className = 'status-dot err';
+        apiStatus.textContent = 'API (:5000): offline';
+      }
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/health');
+        if (!res.ok) throw new Error();
+        mlDot.className = 'status-dot ok';
+        mlStatus.textContent = 'ML (:8000): online';
+      } catch (_) {
+        mlDot.className = 'status-dot err';
+        mlStatus.textContent = 'ML (:8000): offline';
+      }
+    });
+  </script>
+</body>
+</html>

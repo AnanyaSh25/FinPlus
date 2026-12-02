@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinPulse — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span><span class="brand-name">FinPulse</span></div>
+    <nav class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Goals</a>
+      <a href="modeler.html">What-If Modeler</a>
+      <a href="settings.html" class="active">Settings</a>
+    </nav>
+    <div class="sidebar-foot">Design preview<br>Static build · v0.1</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="eyebrow">Preferences</div>
+      <h1>Settings</h1>
+    </div>
+
+    <div class="section-head"><h2>Categories</h2></div>
+    <div class="ledger">
+      <div class="setting-row">
+        <div><div class="t">Manage custom categories</div><div class="d">Add, rename, or archive spending categories</div></div>
+        <button class="btn btn-ghost">Manage</button>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Accessibility</h2></div>
+    <div class="ledger">
+      <div class="setting-row">
+        <div><div class="t">High-contrast mode</div><div class="d">Increases text and chart contrast ratios</div></div>
+        <div class="toggle"></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="t">Pattern-filled charts</div><div class="d">Adds patterns alongside color for colour-blind users</div></div>
+        <div class="toggle on"></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="t">Reduce motion</div><div class="d">Minimizes animation across the app</div></div>
+        <div class="toggle"></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Data</h2></div>
+    <div class="ledger">
+      <div class="setting-row">
+        <div><div class="t">Export data</div><div class="d">Download your transactions as CSV or a summary as PDF</div></div>
+        <button class="btn btn-ghost">Export</button>
+      </div>
+      <div class="setting-row">
+        <div><div class="t">Clear all data</div><div class="d">Permanently erase all locally stored transactions and goals</div></div>
+        <button class="btn btn-ghost" style="color:var(--rust); border-color:var(--rust-bg)">Clear data</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

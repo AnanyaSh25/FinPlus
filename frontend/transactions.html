@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinPulse — Transactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span><span class="brand-name">FinPulse</span></div>
+    <nav class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html" class="active">Transactions</a>
+      <a href="goals.html">Goals</a>
+      <a href="modeler.html">What-If Modeler</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="sidebar-foot">Design preview<br>Static build · v0.1</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="eyebrow">142 transactions</div>
+      <h1>Transaction Ledger</h1>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" placeholder="Search transactions…" style="flex:1; min-width:200px">
+      <select><option>All categories</option><option>Food &amp; Dining</option><option>Transport</option><option>Housing</option></select>
+      <select><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select>
+      <button class="btn btn-primary">+ Add transaction</button>
+    </div>
+
+    <div style="display:flex; gap:10px; font-size:12px; color:var(--muted); padding:10px 2px; border-top:1px solid var(--line)">
+      <span style="flex:2">DESCRIPTION</span>
+      <span style="width:120px">CATEGORY</span>
+      <span style="width:90px">DATE</span>
+      <span style="width:110px; text-align:right">AMOUNT</span>
+    </div>
+
+    <div class="ledger" style="border-top:none">
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Swiggy — Bangalore</span><span class="meta">Auto-tagged by classifier</span></div>
+        <span class="tag">Food &amp; Dining</span>
+        <span class="meta mono" style="width:90px">Sep 24</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹420</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Monthly stipend</span><span class="meta">Manual entry</span></div>
+        <span class="tag gold">Income</span>
+        <span class="meta mono" style="width:90px">Sep 22</span>
+        <span class="amount mono pos" style="width:110px; text-align:right">+₹15,000</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Uber — Airport drop</span><span class="meta">Auto-tagged by classifier</span></div>
+        <span class="tag">Transport</span>
+        <span class="meta mono" style="width:90px">Sep 21</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹780</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Amazon — Textbooks</span><span class="meta">40% above category average</span></div>
+        <span class="tag rust">Above usual</span>
+        <span class="meta mono" style="width:90px">Sep 19</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹2,150</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Hostel mess fee</span><span class="meta">Recurring — monthly</span></div>
+        <span class="tag">Housing</span>
+        <span class="meta mono" style="width:90px">Sep 15</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹6,500</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Freelance design gig</span><span class="meta">Manual entry</span></div>
+        <span class="tag gold">Income</span>
+        <span class="meta mono" style="width:90px">Sep 12</span>
+        <span class="amount mono pos" style="width:110px; text-align:right">+₹4,000</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Zomato — Group dinner</span><span class="meta">Auto-tagged by classifier</span></div>
+        <span class="tag">Food &amp; Dining</span>
+        <span class="meta mono" style="width:90px">Sep 10</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹960</span>
+      </div>
+      <div class="ledger-row">
+        <div class="desc"><span class="title">Netflix subscription</span><span class="meta">Recurring — monthly</span></div>
+        <span class="tag">Subscriptions</span>
+        <span class="meta mono" style="width:90px">Sep 05</span>
+        <span class="amount mono neg" style="width:110px; text-align:right">−₹199</span>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:6px; margin-top:24px; font-size:13px; color:var(--muted)">
+      <span class="mono">1</span> · <span class="mono">2</span> · <span class="mono">3</span> · … · <span class="mono">18</span>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/transactions.js"></script>
+</body>
+</html>
